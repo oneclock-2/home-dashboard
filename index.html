@@ -42,6 +42,8 @@
 
     <button class="settings-gear-btn" id="settingsGearBtn" title="환경설정">⚙️</button>
     
+    <div class="bottom-right-actions" id="bottomRightActions">
+    <button class="growth-trigger-btn" id="growthTriggerBtn">📏 키/몸무게 <span class="growth-trigger-badge" id="growthTriggerBadge">0</span></button>
     <div class="log-trigger-wrapper" id="logTriggerWrapper">
         <button class="log-trigger-btn" id="logTriggerBtn">💊 윤우윤서 체온로그</button>
         <div class="log-mini-badge-bar" id="logMiniBadgeBar" style="display: none;" onclick="openLogPanelFromMini()">
@@ -49,6 +51,7 @@
             <div class="mini-summary-texts" id="miniSummaryTexts">최근 로그 요약...</div>
             <button class="mini-detail-btn">체온/해열제 상세보기</button>
         </div>
+    </div>
     </div>
 
     <!-- 로그 패널 백드롭 -->
@@ -69,6 +72,42 @@
             </div>
 
             <div class="log-list-area" id="logListArea"></div>
+        </div>
+    </div>
+
+
+    <!-- 📏 키/몸무게 입력 패널 -->
+    <div class="log-panel-backdrop" id="growthPanelBackdrop">
+        <div class="log-panel" id="growthPanel" onclick="event.stopPropagation()">
+            <div class="log-panel-header">
+                <span>📏 윤우윤서 키/몸무게</span>
+                <div class="log-header-btns">
+                    <button class="log-report-btn" id="growthChartBtn">📈 성장차트</button>
+                    <button class="log-hide-btn" id="growthHideBtn">닫기</button>
+                </div>
+            </div>
+            <div class="log-wizard-area" id="growthWizardArea"></div>
+            <div class="log-panel-footer-actions">
+                <button class="growth-restore-btn" id="growthRestoreBtn">🔄 기본값 복원</button>
+                <button class="log-total-delete-btn" id="growthTotalDeleteBtn">🗑️ 전체 삭제</button>
+            </div>
+            <div class="log-list-area" id="growthListArea"></div>
+        </div>
+    </div>
+
+    <!-- 📈 성장차트 모달 -->
+    <div class="report-modal-backdrop" id="growthChartModal">
+        <div class="report-modal-content">
+            <div class="report-header">
+                <h2>📈 윤우·윤서 성장 차트 (또래 백분위 비교)</h2>
+                <button class="report-close-btn" id="growthChartCloseBtn">✕ 닫기</button>
+            </div>
+            <div class="growth-chart-body">
+                <div class="growth-controls" id="growthControls"></div>
+                <div class="growth-summary" id="growthSummary"></div>
+                <div class="growth-charts" id="growthCharts"></div>
+                <div class="growth-footnote">백분위는 업로드한 성별·연령별 기준표(LMS)로 계산한 값이며 참고용입니다(진단 아님). 한 번의 수치보다 곡선을 따라가는 추이가 더 중요합니다.</div>
+            </div>
         </div>
     </div>
 
@@ -206,5 +245,7 @@
     </div>
 
     <script src="app.js"></script>
+    <script src="growth-data.js"></script>
+    <script src="growth.js"></script>
 </body>
 </html>
